@@ -33,7 +33,7 @@ A full-stack, mobile-first web application (PWA) for planning weekly family meal
 4. **Mobile-First & UX:** Every view must work seamlessly on mobile viewports (375px+) as well as desktop. Use large touch targets for shopping list checkboxes and optimistic UI updates (`useOptimistic`) where appropriate.
 5. **Code Style:** Prefer functional, declarative code. Use early returns to avoid deep nesting. Keep components focused and under ~200 lines; extract sub-components when logic grows.
 
-## ## Testing Strategy
+## Testing Strategy
 
 - **Unit & Integration:** Use **Vitest** for pure business logic (macro calculations, shopping list aggregation, Zod schemas) and critical Server Actions.
 
