@@ -14,18 +14,20 @@ A full-stack, mobile-first web application (PWA) for planning weekly family meal
 
 ## Current Development Phase
 
-- **Phase 1 (Current):** UI Prototyping with realistic mock data (`src/lib/mock-data.ts`). Focus on responsive Mobile-First layout, clean UX, and component structure.
+- **Phase 1 (Current):** UI Prototyping with realistic mock data (`lib/meal-data.ts`). Focus on responsive Mobile-First layout, clean UX, and component structure.
 - **Phase 2 (Next):** PostgreSQL & Drizzle ORM integration (`products`, `recipes`, `recipe_ingredients`, `meal_plans`, `pantry_items`), replacing mock data with real database queries and Server Actions.
 - **Phase 3 (Future):** Extended micronutrients (fiber, iron, plant-based counter, `JSONB` amino acids) and AI recipe text parser.
 
 ## Architecture & Directory Structure
 
-- `src/app/` — App Router pages, layouts, and route handlers. Keep page components thin; delegate UI to feature components.
-- `src/components/ui/` — Reusable primitive components (shadcn/ui).
-- `src/components/features/` — Domain-specific components (`meal-plan/`, `recipes/`, `pantry/`, `shopping-list/`).
-- `src/db/` — Drizzle schema (`schema.ts`), database connection (`index.ts`), and seed scripts.
-- `src/actions/` — Next.js Server Actions for data mutations (always validate inputs with Zod).
-- `src/lib/` — Utility functions, macro calculation helpers, pantry subtraction & recipe-matching logic, types, and mock data.
+Code folders live in the repository root; there is no `src/` folder. Import through the `@/` alias.
+
+- `app/` — App Router pages, layouts, and route handlers. Keep page components thin; delegate UI to feature components.
+- `components/ui/` — Reusable primitive components (shadcn/ui).
+- `components/forkcast/` — Domain-specific components (meal plan and recipes now; pantry and shopping list later).
+- `db/` — Drizzle schema (`schema.ts`), database connection (`index.ts`), and seed scripts.
+- `actions/` (added in Phase 2) — Next.js Server Actions for data mutations (always validate inputs with Zod).
+- `lib/` — Utility functions, macro calculation helpers, pantry subtraction & recipe-matching logic, types, and mock data.
 
 ## Coding Standards & Best Practices
 
