@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import type { Macros } from '@/lib/meal-data'
+import type { Macros } from '@/lib/nutrition'
 
 const FIELDS: { key: keyof Macros; label: string; unit: string; max: number }[] = [
   { key: 'kcal', label: 'Calories', unit: 'kcal', max: 6000 },

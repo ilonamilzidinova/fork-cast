@@ -7,13 +7,14 @@ import {
   TODAY,
   addDays,
   createSeedPlan,
+  getRecipe,
   isSameDay,
-  sumDay,
   toKey,
   type MealPlan,
   type MealSlot,
   type PlannedMeal,
 } from '@/lib/meal-data'
+import { sumDay } from '@/lib/nutrition'
 import { AddMealDialog, type AddMealTarget } from './add-meal-dialog'
 import { EditTargetsDialog } from './edit-targets-dialog'
 import { MealCalendar } from './meal-calendar'
@@ -31,7 +32,7 @@ export function MealPlanner() {
   const [targetsOpen, setTargetsOpen] = useState(false)
 
   const selectedDay = plan[toKey(selected)]
-  const totals = sumDay(selectedDay)
+  const totals = sumDay(selectedDay, getRecipe)
   const mealsPlanned = MEAL_SLOTS.filter((slot) => selectedDay?.[slot]?.length).length
 
   function selectDay(date: Date) {
@@ -110,7 +111,7 @@ export function MealPlanner() {
 
       <AddMealDialog
         target={addTarget}
-        dayTotalsBefore={sumDay(dialogDay)}
+        dayTotalsBefore={sumDay(dialogDay, getRecipe)}
         targets={targets}
         onOpenChange={(open) => !open && setAddTarget(null)}
         onConfirm={confirmMeal}

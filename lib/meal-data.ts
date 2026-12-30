@@ -1,14 +1,10 @@
+import type { Macros } from './nutrition'
+
 export type MealSlot = 'Breakfast' | 'Lunch' | 'Dinner' | 'Snack'
 
 export const MEAL_SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner', 'Snack']
 
-export type Macros = {
-  kcal: number
-  protein: number
-  fat: number
-  carbs: number
-}
-
+/** Macros are per serving (portion = 1), not per 100g or per whole dish. */
 export type Recipe = Macros & {
   id: string
   title: string
@@ -73,32 +69,6 @@ const RECIPE_MAP = new Map(RECIPES.map((recipe) => [recipe.id, recipe]))
 
 export function getRecipe(id: string) {
   return RECIPE_MAP.get(id)
-}
-
-export function scaleMacros(macros: Macros, portion: number): Macros {
-  return {
-    kcal: Math.round(macros.kcal * portion),
-    protein: Math.round(macros.protein * portion),
-    fat: Math.round(macros.fat * portion),
-    carbs: Math.round(macros.carbs * portion),
-  }
-}
-
-export function sumDay(day: DayPlan | undefined): Macros {
-  const total: Macros = { kcal: 0, protein: 0, fat: 0, carbs: 0 }
-  if (!day) return total
-  for (const slot of MEAL_SLOTS) {
-    for (const meal of day[slot] ?? []) {
-      const recipe = getRecipe(meal.recipeId)
-      if (!recipe) continue
-      const scaled = scaleMacros(recipe, meal.portion)
-      total.kcal += scaled.kcal
-      total.protein += scaled.protein
-      total.fat += scaled.fat
-      total.carbs += scaled.carbs
-    }
-  }
-  return total
 }
 
 export function formatMinutes(minutes: number) {

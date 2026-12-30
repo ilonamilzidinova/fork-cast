@@ -8,13 +8,14 @@ import {
   MEAL_SLOTS,
   TODAY,
   addDays,
+  getRecipe,
   isSameDay,
-  sumDay,
   toKey,
   type MealPlan,
   type MealSlot,
   type PlannedMeal,
 } from '@/lib/meal-data'
+import { sumDay } from '@/lib/nutrition'
 import { MealSlotCell } from './meal-card'
 
 type MealCalendarProps = {
@@ -181,7 +182,7 @@ function DesktopGrid({
           key={toKey(date)}
           date={date}
           active={isSameDay(date, selected)}
-          kcal={sumDay(plan[toKey(date)]).kcal}
+          kcal={sumDay(plan[toKey(date)], getRecipe).kcal}
           kcalTarget={kcalTarget}
           onSelect={() => onSelect(date)}
         />
@@ -232,7 +233,7 @@ function MobileDay({ plan, selected, kcalTarget, onSelect, onAdd, onRemove }: Me
   const stripRef = useRef<HTMLDivElement>(null)
   const selectedKey = toKey(selected)
   const day = plan[selectedKey]
-  const totals = sumDay(day)
+  const totals = sumDay(day, getRecipe)
 
   useEffect(() => {
     const strip = stripRef.current
@@ -260,7 +261,7 @@ function MobileDay({ plan, selected, kcalTarget, onSelect, onAdd, onRemove }: Me
                 compact
                 date={date}
                 active={key === selectedKey}
-                kcal={sumDay(plan[key]).kcal}
+                kcal={sumDay(plan[key], getRecipe).kcal}
                 kcalTarget={kcalTarget}
                 onSelect={() => onSelect(date)}
               />

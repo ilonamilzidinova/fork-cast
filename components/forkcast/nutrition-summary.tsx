@@ -1,6 +1,6 @@
 import { SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import type { Macros } from '@/lib/meal-data'
+import type { Macros } from '@/lib/nutrition'
 import { MacroRing } from './macro-ring'
 
 type NutritionSummaryProps = {

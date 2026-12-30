@@ -18,11 +18,10 @@ import {
   RECIPES,
   formatMinutes,
   getRecipe,
-  scaleMacros,
-  type Macros,
   type MealSlot,
   type PlannedMeal,
 } from '@/lib/meal-data'
+import { scaleMacros, sumMacros, type Macros } from '@/lib/nutrition'
 
 export type AddMealTarget = {
   date: Date
@@ -77,6 +76,7 @@ function AddMealForm({
 
   const selected = recipeId ? getRecipe(recipeId) : undefined
   const preview = selected ? scaleMacros(selected, portion) : null
+  const dayTotalsAfter = preview ? sumMacros([dayTotalsBefore, preview]) : dayTotalsBefore
   const isSwap = Boolean(target.current)
   const dayLabel = target.date.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })
 
@@ -198,10 +198,10 @@ function AddMealForm({
         </div>
 
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-live="polite">
-          <PreviewStat label="Calories" unit="kcal" value={preview?.kcal} dayTotal={dayTotalsBefore.kcal} target={targets.kcal} colorClass="bg-terracotta" />
-          <PreviewStat label="Protein" unit="g" value={preview?.protein} dayTotal={dayTotalsBefore.protein} target={targets.protein} colorClass="bg-sage" />
-          <PreviewStat label="Fats" unit="g" value={preview?.fat} dayTotal={dayTotalsBefore.fat} target={targets.fat} colorClass="bg-honey" />
-          <PreviewStat label="Carbs" unit="g" value={preview?.carbs} dayTotal={dayTotalsBefore.carbs} target={targets.carbs} colorClass="bg-slate-sky" />
+          <PreviewStat label="Calories" unit="kcal" value={preview?.kcal} dayTotalAfter={dayTotalsAfter.kcal} target={targets.kcal} colorClass="bg-terracotta" />
+          <PreviewStat label="Protein" unit="g" value={preview?.protein} dayTotalAfter={dayTotalsAfter.protein} target={targets.protein} colorClass="bg-sage" />
+          <PreviewStat label="Fats" unit="g" value={preview?.fat} dayTotalAfter={dayTotalsAfter.fat} target={targets.fat} colorClass="bg-honey" />
+          <PreviewStat label="Carbs" unit="g" value={preview?.carbs} dayTotalAfter={dayTotalsAfter.carbs} target={targets.carbs} colorClass="bg-slate-sky" />
         </dl>
 
         <DialogFooter className="m-0 border-0 bg-transparent p-0">
@@ -222,19 +222,18 @@ function PreviewStat({
   label,
   unit,
   value,
-  dayTotal,
+  dayTotalAfter,
   target,
   colorClass,
 }: {
   label: string
   unit: string
   value?: number
-  dayTotal: number
+  dayTotalAfter: number
   target: number
   colorClass: string
 }) {
-  const after = dayTotal + (value ?? 0)
-  const pct = Math.min(after / target, 1) * 100
+  const pct = Math.min(dayTotalAfter / target, 1) * 100
 
   return (
     <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-3">
@@ -251,7 +250,7 @@ function PreviewStat({
           <span className={cn('block h-full rounded-full transition-[width] duration-300', colorClass)} style={{ width: `${pct}%` }} />
         </span>
         <span className="text-xs tabular-nums text-muted-foreground">
-          Day {after.toLocaleString()}/{target.toLocaleString()}
+          Day {dayTotalAfter.toLocaleString()}/{target.toLocaleString()}
         </span>
       </dd>
     </div>

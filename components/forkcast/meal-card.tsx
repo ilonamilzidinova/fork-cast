@@ -1,6 +1,7 @@
 import { Clock, CupSoda, Flame, Plus, Repeat2, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { formatMinutes, getRecipe, scaleMacros, type MealSlot, type PlannedMeal } from '@/lib/meal-data'
+import { formatMinutes, getRecipe, type MealSlot, type PlannedMeal } from '@/lib/meal-data'
+import { scaleMacros, sumMacros } from '@/lib/nutrition'
 
 type MealSlotCellProps = {
   slot: MealSlot
@@ -16,7 +17,7 @@ export function MealSlotCell({ slot, items, dayLabel, onAdd, onSwap, onRemove }:
     const recipe = getRecipe(item.recipeId)
     return recipe ? [{ item, recipe, macros: scaleMacros(recipe, item.portion) }] : []
   })
-  const slotKcal = resolved.reduce((sum, entry) => sum + entry.macros.kcal, 0)
+  const slotKcal = sumMacros(resolved.map((entry) => entry.macros)).kcal
   const empty = resolved.length === 0
 
   return (
